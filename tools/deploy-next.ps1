@@ -15,7 +15,7 @@ $ErrorActionPreference = "Stop"
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 $source = Join-Path $repoRoot "next"
 $target = "$Bucket/$Folder"
-$excludePattern = "(^|[\\/])_template\.html$|(^|[\\/])README\.md$"
+$excludePattern = "(^|[\\/])README\.md$"
 
 if (-not (Get-Command gcloud -ErrorAction SilentlyContinue)) {
     Write-Host "Google Cloud CLI was not found. Install it and run: gcloud auth login" -ForegroundColor Red

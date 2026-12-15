@@ -319,7 +319,7 @@ def write_feed(posts):
 
 
 def write_share_pages(posts):
-    template_path = NEXT / "week" / "_template.html"
+    template_path = ROOT / "tools" / "next-week-template.html"
     if not template_path.exists():
         print("  share page template missing, skipping share pages")
         return
