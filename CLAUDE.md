@@ -14,6 +14,9 @@ There is no build step, package manager or test suite.
 - `styles/modern.css`: current site-wide design. `styles/leaderboard.css`: leaderboard only. `style.css` and `framework.css` are the older base theme.
 - `php/contact.php`: leftover. A storage bucket cannot run PHP.
 - `tmp/`, `test.html`, `test1.html`, `names.txt`: scratch files, not deployed
+- `next/`: experimental rewrite (branch `claude/site-rewrite`), published separately to
+  `/next/` with `tools/deploy-next.ps1`. Its data is built by `tools/build_next.py`; never
+  hand-edit `next/data/seasons/`, `next/feed.xml` or `next/week/*.html`. See `README.md`.
 
 The header, sidebar and navigation are copied into each page, so a change to
 one usually has to be repeated in the others.

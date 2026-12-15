@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>WaterWorks Disc Golf · Thursday nights in Kansas City</title>
+<meta name="description" content="Kansas City Disc Golf's Thursday night league at Water Works Park: this week's round, standings, fees and how to play.">
+<meta name="theme-color" content="#071319">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="WaterWorks Disc Golf">
+<meta property="og:title" content="WaterWorks Thursdays">
+<meta property="og:description" content="Thursday night disc golf league at Water Works Park, Kansas City.">
+<meta property="og:image" content="https://www.waterworksdg.com/next/assets/img/og-card.jpg">
+<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+<link rel="alternate" type="application/rss+xml" title="WaterWorks weekly posts" href="feed.xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Roboto+Slab:wght@700;800&amp;display=swap">
+<link rel="stylesheet" href="assets/site.css?v=1">
+<script>try{var t=localStorage.getItem('ww-theme');if(t)document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('ww-sidebar')==='collapsed')document.documentElement.classList.add('is-collapsed')}catch(e){}</script>
+</head>
+<body data-page="home">
+<div class="main" id="main">
+<main class="page">
+
+  <section class="hero" aria-labelledby="hero-title">
+    <div>
+      <svg class="hero-mark" viewBox="0 0 143.47 125.88" aria-hidden="true"><use href="assets/icons.svg#mark"/></svg>
+      <span class="eyebrow">Kansas City Disc Golf · Thursday nights</span>
+      <h1 id="hero-title">WaterWorks Thursdays</h1>
+      <p>Singles league at Water Works Park, April through September. Cash and Voucher Am divisions, one shotgun start, scores on UDisc.</p>
+      <div class="hero-status" data-hero-status hidden></div>
+      <div class="hero-actions">
+        <a class="btn btn-accent" href="leaderboard.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trophy"/></svg>Standings</a>
+        <a class="btn btn-glass" href="play.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#basket"/></svg>How to play</a>
+        <button type="button" class="btn btn-glass" data-pay><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wallet"/></svg>Pay in</button>
+      </div>
+    </div>
+  </section>
+
+  <div class="facts">
+    <div class="fact"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#clock"/></svg><div><strong>When</strong><span>Thursdays, April–September</span><small>6:00pm shotgun · 5:30pm late season</small></div></div>
+    <a class="fact" href="https://www.google.com/maps/search/?api=1&amp;query=Water+Works+Park+Disc+Golf+Kansas+City+MO" target="_blank" rel="noopener"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pin"/></svg><div><strong>Where</strong><span>Water Works Park</span><small>Kansas City, MO · Directions</small></div></a>
+    <a class="fact" href="play.html#fees"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#wallet"/></svg><div><strong>Cost</strong><span>$5–$9 a week</span><small>+$1 optional ace fund</small></div></a>
+    <a class="fact" href="play.html"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#pencil"/></svg><div><strong>Sign up</strong><span>Waiver, then UDisc check-in</span><small>Pay in at the picnic tables</small></div></a>
+  </div>
+
+  <div class="home-grid">
+    <div>
+      <article class="card post" id="latest" data-latest aria-live="polite"><p class="results-note">Loading this week…</p></article>
+
+      <section class="card" style="margin-top: var(--gap)" aria-labelledby="earlier-title">
+        <div class="card-title"><h2 id="earlier-title">Earlier this season</h2><a href="feed.xml"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#rss"/></svg> Feed</a></div>
+        <div class="post-list" data-posts></div>
+        <button type="button" class="btn btn-sm show-more" data-more hidden></button>
+      </section>
+    </div>
+
+    <aside class="home-side">
+      <section class="card pay-card" aria-labelledby="pay-title">
+        <div class="card-title"><h2 id="pay-title"><svg class="icon" aria-hidden="true" style="color: var(--accent-text)"><use href="assets/icons.svg#wallet"/></svg>Pay in</h2></div>
+        <table class="fee-table">
+          <thead><tr><th>Division</th><th>Member</th><th>Non-member</th></tr></thead>
+          <tbody>
+            <tr><td>Cash</td><td>$7</td><td>$9</td></tr>
+            <tr><td>Voucher</td><td>$5</td><td>$7</td></tr>
+            <tr><td>Ace fund (optional)</td><td>$1</td><td>$1</td></tr>
+          </tbody>
+        </table>
+        <div class="pay-list" data-pay-list></div>
+        <p class="fee-note">Member prices are for KCDG members. Check in on UDisc first.</p>
+      </section>
+
+      <section class="card" aria-labelledby="leaders-title">
+        <div class="card-title"><h2 id="leaders-title" data-leaders-title>Season leaders</h2><a href="leaderboard.html">Full standings →</a></div>
+        <ol class="leaders" data-leaders></ol>
+      </section>
+
+      <section class="card" aria-labelledby="contact-title">
+        <div class="card-title"><h2 id="contact-title">Get in touch</h2></div>
+        <div class="contact-row" data-contact></div>
+      </section>
+    </aside>
+  </div>
+
+  <div class="photo-strip" aria-label="Water Works Park">
+    <figure><img src="assets/img/hole-6.jpg" alt="Hole 6 basket beside the park path at dusk" loading="lazy" width="1000" height="750"><figcaption>Hole 6</figcaption></figure>
+    <figure><img src="assets/img/hole-14.jpg" alt="Hole 14 tee pad looking up a grassy hill" loading="lazy" width="1000" height="562"><figcaption>Hole 14</figcaption></figure>
+    <figure><img src="assets/img/tee-to-tower.jpg" alt="View from a tee pad toward the Water Works water tower" loading="lazy" width="1000" height="1333"></figure>
+  </div>
+
+  <footer class="site-foot">
+    <span>WaterWorks Disc Golf · Kansas City Disc Golf</span>
+    <a href="leaderboard.html">Standings</a>
+    <a href="play.html">How to play</a>
+    <a href="feed.xml">Weekly feed</a>
+    <a href="https://www.facebook.com/WaterWorksLeague/" target="_blank" rel="noopener">Facebook</a>
+  </footer>
+</main>
+</div>
+<noscript><p style="padding:16px">This page needs JavaScript for the menu and weekly posts. <a href="leaderboard.html">Standings</a> · <a href="play.html">How to play</a></p></noscript>
+<script src="assets/site.js?v=1" defer></script>
+<script src="assets/standings.js?v=1" defer></script>
+<script src="assets/home.js?v=1" defer></script>
+</body>
+</html>

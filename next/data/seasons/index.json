@@ -1,0 +1,193 @@
+{
+ "seasons": [
+  {
+   "year": 2026,
+   "era": "udisc",
+   "hasStandings": true,
+   "players": 173,
+   "weeks": 25,
+   "rounds": 753,
+   "leader": {
+    "name": "David Allen",
+    "average": 48.7
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2025,
+   "era": "udisc",
+   "hasStandings": true,
+   "players": 185,
+   "weeks": 26,
+   "rounds": 726,
+   "leader": {
+    "name": "David Allen",
+    "average": 50.0
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2024,
+   "era": "udisc",
+   "hasStandings": false,
+   "players": 0,
+   "weeks": 26,
+   "rounds": 0,
+   "leader": null,
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2023,
+   "era": "udisc",
+   "hasStandings": false,
+   "players": 0,
+   "weeks": 25,
+   "rounds": 0,
+   "leader": null,
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2022,
+   "era": "udisc",
+   "hasStandings": true,
+   "players": 252,
+   "weeks": 25,
+   "rounds": 1005,
+   "leader": {
+    "name": "Frank Weaver III",
+    "average": 50.6
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2021,
+   "era": "udisc",
+   "hasStandings": true,
+   "players": 222,
+   "weeks": 21,
+   "rounds": 806,
+   "leader": {
+    "name": "Bowen Seiter",
+    "average": 50.5
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2020,
+   "era": "udisc",
+   "hasStandings": true,
+   "players": 129,
+   "weeks": 9,
+   "rounds": 351,
+   "leader": {
+    "name": "John Jones",
+    "average": 47.4
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2019,
+   "era": "scorecards",
+   "hasStandings": true,
+   "players": 200,
+   "weeks": 25,
+   "rounds": 850,
+   "leader": {
+    "name": "John Jones",
+    "average": 48.4
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2018,
+   "era": "scorecards",
+   "hasStandings": true,
+   "players": 226,
+   "weeks": 25,
+   "rounds": 926,
+   "leader": {
+    "name": "Frank Weaver",
+    "average": 51.7
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2017,
+   "era": "scorecards",
+   "hasStandings": true,
+   "players": 203,
+   "weeks": 26,
+   "rounds": 756,
+   "leader": {
+    "name": "Frank Weaver III",
+    "average": 50.8
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2016,
+   "era": "scorecards",
+   "hasStandings": true,
+   "players": 191,
+   "weeks": 26,
+   "rounds": 764,
+   "leader": {
+    "name": "Greg Utz",
+    "average": 53.8
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2015,
+   "era": "scorecards",
+   "hasStandings": true,
+   "players": 252,
+   "weeks": 26,
+   "rounds": 909,
+   "leader": {
+    "name": "Shanan Carson",
+    "average": 50.2
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2014,
+   "era": "scorecards",
+   "hasStandings": true,
+   "players": 190,
+   "weeks": 17,
+   "rounds": 530,
+   "leader": {
+    "name": "Billy Nelson",
+    "average": 54.0
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2013,
+   "era": "scorecards",
+   "hasStandings": true,
+   "players": 104,
+   "weeks": 7,
+   "rounds": 205,
+   "leader": {
+    "name": "Ian Stone",
+    "average": 54.4
+   },
+   "builtAt": "2026-12-15"
+  },
+  {
+   "year": 2012,
+   "era": "scorecards",
+   "hasStandings": true,
+   "players": 180,
+   "weeks": 24,
+   "rounds": 690,
+   "leader": {
+    "name": "Arturo Villarreal",
+    "average": 48.4
+   },
+   "builtAt": "2026-12-15"
+  }
+ ]
+}
