@@ -429,14 +429,15 @@ button { font: inherit; color: inherit; }
   isolation: isolate;
 }
 .hero::before { content: ""; position: absolute; inset: 0; background: var(--hero-overlay); z-index: -1; }
-.hero > div { position: relative; }
+.hero > div { position: relative; width: 100%; container-type: inline-size; }
+.hero h1 { overflow-wrap: break-word; }
 .hero-mark { display: block; width: clamp(84px, 9vw, 112px); height: auto; aspect-ratio: 143 / 126; color: #fff; margin-bottom: 18px; filter: drop-shadow(0 4px 24px rgba(0, 0, 0, .5)); }
 /* Keep the water tower visible: text sits to the right on wide screens. */
 @media (min-width: 960px) {
   .hero { justify-content: flex-end; background-position: 30% 66%; min-height: clamp(420px, 58vh, 560px); }
   .hero::before { background: linear-gradient(90deg, rgba(7, 19, 25, 0) 28%, rgba(7, 19, 25, .72) 62%), linear-gradient(180deg, rgba(7, 19, 25, 0) 55%, rgba(7, 19, 25, .55)); }
   .hero > div { width: min(540px, 54%); }
-  .hero h1 { font-size: clamp(2.4rem, 4.6vw, 3.9rem); }
+  .hero > div h1 { font-size: clamp(1.9rem, 13cqi, 3.9rem); }
 }
 .hero h1 { font-size: clamp(2.3rem, 6.2vw, 4.2rem); font-weight: 800; text-shadow: 0 2px 30px rgba(0, 0, 0, .45); }
 .hero p { max-width: 36em; font-size: clamp(1rem, 1.6vw, 1.12rem); color: #dbe7ea; margin-top: 10px; }
@@ -907,6 +908,7 @@ span.week-link { color: var(--muted); }
   .hero::before { background: linear-gradient(180deg, rgba(7, 19, 25, 0) 0, rgba(7, 19, 25, 0) 170px, #071319 345px); }
   .hero-mark { position: absolute; top: -232px; left: 0; width: 64px; }
   .hero p { font-size: .98rem; }
+  .hero h1 { font-size: clamp(1.8rem, 13cqi, 2.6rem); }
   .hero-actions [data-pay] { display: none; }
   .facts { grid-template-columns: 1fr 1fr; gap: 8px; }
   .fact { padding: 12px; gap: 10px; flex-direction: column; }
