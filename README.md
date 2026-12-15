@@ -37,7 +37,8 @@ Deploy and remove bucket objects that no longer exist locally:
 ```
 
 The deploy script excludes repo/dev files such as `.git`, `tools`, server logs,
-`README.md`, `.gitignore`, and the old `test.html`/`test1.html` pages.
+`README.md`, `.gitignore`, `CLAUDE.md`, `.claude/`, `tmp/`, `names.txt`, and the
+old `test.html`/`test1.html` pages.
 
 After deploying, the script sets HTML files to `Cache-Control: no-cache,
 max-age=0, must-revalidate`. If Cloudflare still shows stale content at
