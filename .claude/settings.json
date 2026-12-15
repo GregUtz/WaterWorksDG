@@ -1,0 +1,30 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git switch *)",
+      "Bash(git fetch *)",
+      "Bash(git pull --ff-only *)",
+      "PowerShell(git add *)",
+      "PowerShell(git commit *)",
+      "PowerShell(git switch *)",
+      "PowerShell(git fetch *)",
+      "PowerShell(git pull --ff-only *)"
+    ],
+    "ask": [
+      "Bash(git push *)",
+      "Bash(git merge *)",
+      "Bash(git branch -D *)",
+      "Bash(gcloud storage *)",
+      "Bash(gsutil *)",
+      "Bash(*deploy-gcs.ps1*)",
+      "PowerShell(git push *)",
+      "PowerShell(git merge *)",
+      "PowerShell(git branch -D *)",
+      "PowerShell(gcloud storage *)",
+      "PowerShell(gsutil *)",
+      "PowerShell(*deploy-gcs.ps1*)"
+    ]
+  }
+}
