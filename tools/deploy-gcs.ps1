@@ -6,6 +6,9 @@ param(
     [switch]$UseGsutil
 )
 
+# Publishes the repo to the website bucket. Without -Deploy it only previews
+# what would change. -Delete also removes live files that are gone locally.
+
 $ErrorActionPreference = "Stop"
 
 function Test-Command {
@@ -16,7 +19,24 @@ function Test-Command {
 $repoRoot = Resolve-Path (Join-Path $PSScriptRoot "..")
 Set-Location $repoRoot
 
-$excludePattern = "(^|[\\/])\.git([\\/]|$)|(^|[\\/])tools([\\/]|$)|(^|[\\/])tmp([\\/]|$)|(^|[\\/])server\..*\.log$|(^|[\\/])\.gitignore$|(^|[\\/])README\.md$|(^|[\\/])CLAUDE\.md$|(^|[\\/])\.claude([\\/]|$)|(^|[\\/])next([\\/]|$)|(^|[\\/])test1?\.html$|(^|[\\/])names\.txt$"
+$excludePattern = "(^|[\\/])\.git([\\/]|$)|(^|[\\/])tools([\\/]|$)|(^|[\\/])tmp([\\/]|$)|(^|[\\/])server\..*\.log$|(^|[\\/])\.gitignore$|(^|[\\/])README\.md$|(^|[\\/])CLAUDE\.md$|(^|[\\/])\.claude([\\/]|$)|(^|[\\/])test1?\.html$|(^|[\\/])names\.txt$"
+
+# Files that change from week to week. no-cache makes browsers and Cloudflare
+# check for a new copy on every visit.
+$cacheControl = "no-cache, max-age=0, must-revalidate"
+$noCache = @(
+    "$Bucket/*.html",
+    "$Bucket/robots.txt",
+    "$Bucket/sitemap.xml",
+    "$Bucket/feed.xml",
+    "$Bucket/assets/**",
+    "$Bucket/data/**",
+    "$Bucket/week/*.html",
+    "$Bucket/next/*.html"
+)
+
+# The old leaderboard address has no file extension, so it needs its type set.
+$oldLeaderboard = "$Bucket/2026-leaderboard"
 
 Write-Host "WaterWorksDG deploy"
 Write-Host "Source: $repoRoot"
@@ -54,42 +74,19 @@ if (-not $UseGsutil -and (Test-Command "gcloud")) {
     $exitCode = $LASTEXITCODE
 
     if ($exitCode -eq 0 -and $Deploy) {
-        Write-Host "Setting no-cache metadata on HTML files."
-        & gcloud storage objects update "$Bucket/*.html" --cache-control="no-cache, max-age=0, must-revalidate"
+        Write-Host "Setting no-cache metadata on pages, data and assets."
+        & gcloud storage objects update @noCache "--cache-control=$cacheControl"
         $exitCode = $LASTEXITCODE
     }
 
     if ($exitCode -eq 0 -and $Deploy) {
-        Write-Host "Setting HTML metadata on the leaderboard route."
-        & gcloud storage objects update "$Bucket/2026-leaderboard" --content-type="text/html" --cache-control="no-cache, max-age=0, must-revalidate"
+        Write-Host "Setting HTML metadata on the old leaderboard address."
+        & gcloud storage objects update $oldLeaderboard --content-type="text/html" "--cache-control=$cacheControl"
         $exitCode = $LASTEXITCODE
     }
 
     if ($exitCode -eq 0 -and $Deploy) {
-        Write-Host "Setting no-cache metadata on crawler files."
-        & gcloud storage objects update "$Bucket/robots.txt" "$Bucket/sitemap.xml" --cache-control="no-cache, max-age=0, must-revalidate"
-        $exitCode = $LASTEXITCODE
-    }
-
-    if ($exitCode -eq 0 -and $Deploy) {
-        Write-Host "Setting no-cache metadata on actively iterated assets."
-        & gcloud storage objects update "$Bucket/styles/*.css" --cache-control="no-cache, max-age=0, must-revalidate"
-        $exitCode = $LASTEXITCODE
-    }
-
-    if ($exitCode -eq 0 -and $Deploy) {
-        & gcloud storage objects update "$Bucket/scripts/*.js" --cache-control="no-cache, max-age=0, must-revalidate"
-        $exitCode = $LASTEXITCODE
-    }
-
-    if ($exitCode -eq 0 -and $Deploy) {
-        & gcloud storage objects update "$Bucket/images/brand/*.svg" --cache-control="no-cache, max-age=0, must-revalidate"
-        $exitCode = $LASTEXITCODE
-    }
-
-    if ($exitCode -eq 0 -and $Deploy) {
-        & gcloud storage objects update "$Bucket/images/favicon.svg" --cache-control="no-cache, max-age=0, must-revalidate"
-        $exitCode = $LASTEXITCODE
+        Write-Host "Live at https://www.waterworksdg.com/"
     }
 
     exit $exitCode
@@ -118,41 +115,14 @@ if (Test-Command "gsutil") {
     $exitCode = $LASTEXITCODE
 
     if ($exitCode -eq 0 -and $Deploy) {
-        Write-Host "Setting no-cache metadata on HTML files."
-        & gsutil -m setmeta -h "Cache-Control:no-cache, max-age=0, must-revalidate" "$Bucket/*.html"
+        Write-Host "Setting no-cache metadata on pages, data and assets."
+        & gsutil -m setmeta -h "Cache-Control:$cacheControl" @noCache
         $exitCode = $LASTEXITCODE
     }
 
     if ($exitCode -eq 0 -and $Deploy) {
-        Write-Host "Setting HTML metadata on the leaderboard route."
-        & gsutil setmeta -h "Content-Type:text/html" -h "Cache-Control:no-cache, max-age=0, must-revalidate" "$Bucket/2026-leaderboard"
-        $exitCode = $LASTEXITCODE
-    }
-
-    if ($exitCode -eq 0 -and $Deploy) {
-        Write-Host "Setting no-cache metadata on crawler files."
-        & gsutil -m setmeta -h "Cache-Control:no-cache, max-age=0, must-revalidate" "$Bucket/robots.txt" "$Bucket/sitemap.xml"
-        $exitCode = $LASTEXITCODE
-    }
-
-    if ($exitCode -eq 0 -and $Deploy) {
-        Write-Host "Setting no-cache metadata on actively iterated assets."
-        & gsutil -m setmeta -h "Cache-Control:no-cache, max-age=0, must-revalidate" "$Bucket/styles/*.css"
-        $exitCode = $LASTEXITCODE
-    }
-
-    if ($exitCode -eq 0 -and $Deploy) {
-        & gsutil -m setmeta -h "Cache-Control:no-cache, max-age=0, must-revalidate" "$Bucket/scripts/*.js"
-        $exitCode = $LASTEXITCODE
-    }
-
-    if ($exitCode -eq 0 -and $Deploy) {
-        & gsutil -m setmeta -h "Cache-Control:no-cache, max-age=0, must-revalidate" "$Bucket/images/brand/*.svg"
-        $exitCode = $LASTEXITCODE
-    }
-
-    if ($exitCode -eq 0 -and $Deploy) {
-        & gsutil -m setmeta -h "Cache-Control:no-cache, max-age=0, must-revalidate" "$Bucket/images/favicon.svg"
+        Write-Host "Setting HTML metadata on the old leaderboard address."
+        & gsutil setmeta -h "Content-Type:text/html" -h "Cache-Control:$cacheControl" $oldLeaderboard
         $exitCode = $LASTEXITCODE
     }
 

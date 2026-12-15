@@ -1,17 +1,17 @@
-"""Build the data files for the experimental site in next/.
+"""Build the site's generated files: season standings, feed and share pages.
 
 Usage:
-  python tools/build_next.py                 # posts feed + share pages, then season index
-  python tools/build_next.py --season 2027   # also re-read that season's master sheet
-  python tools/build_next.py --all-seasons   # re-read every season that has a source
+  python tools/build_site.py                 # posts feed + share pages, then season index
+  python tools/build_site.py --season 2027   # also re-read that season's master sheet
+  python tools/build_site.py --all-seasons   # re-read every season that has a source
 
-What it writes, all under next/:
+What it writes (never edit these by hand):
   data/seasons/<year>.json   standings for one season, one format for every year
   data/seasons/index.json    list of seasons for the year selector
   feed.xml                   RSS of the weekly posts (for auto-posting to Facebook)
   week/<date>.html           one share page per post, with Open Graph tags
 
-Weekly posts are written by hand in next/data/posts.json (newest first).
+Weekly posts are written by hand in data/posts.json (newest first).
 Standard library only: no packages to install.
 """
 
@@ -30,9 +30,9 @@ from email.utils import format_datetime
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
-NEXT = ROOT / "next"
-SEASON_DIR = NEXT / "data" / "seasons"
-BASE_URL = "https://www.waterworksdg.com/next/"
+SITE = ROOT
+SEASON_DIR = SITE / "data" / "seasons"
+BASE_URL = "https://www.waterworksdg.com/"
 
 # Where each season's master standings come from. Add the new season here
 # once its Google master sheet exists, e.g. 2027: {"sheet_id": "...", "tab": "WW2027"}.
@@ -188,7 +188,7 @@ def archive_links():
 
 
 def load_posts():
-    return json.loads((NEXT / "data" / "posts.json").read_text(encoding="utf-8"))["posts"]
+    return json.loads((SITE / "data" / "posts.json").read_text(encoding="utf-8"))["posts"]
 
 
 # ---------------------------------------------------------------- seasons
@@ -315,11 +315,11 @@ def write_feed(posts):
         + "\n".join(items)
         + "\n</channel>\n</rss>\n"
     )
-    (NEXT / "feed.xml").write_text(feed, encoding="utf-8")
+    (SITE / "feed.xml").write_text(feed, encoding="utf-8")
 
 
 def write_share_pages(posts):
-    template_path = ROOT / "tools" / "next-week-template.html"
+    template_path = ROOT / "tools" / "week-template.html"
     if not template_path.exists():
         print("  share page template missing, skipping share pages")
         return
@@ -341,7 +341,7 @@ def write_share_pages(posts):
                 .replace("{{date}}", post["date"])
                 .replace("{{body}}", body)
                 .replace("{{link}}", link))
-        (NEXT / "week" / f"{post['date']}.html").write_text(page, encoding="utf-8")
+        (SITE / "week" / f"{post['date']}.html").write_text(page, encoding="utf-8")
 
 
 # ---------------------------------------------------------------- main

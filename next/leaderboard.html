@@ -1,96 +1,17 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="dark">
+<html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, follow">
 <title>Standings · WaterWorks Disc Golf</title>
-<meta name="description" content="WaterWorks Thursday night league standings for every season since 2012.">
-<meta name="theme-color" content="#0a110e">
-<meta property="og:type" content="website">
-<meta property="og:title" content="WaterWorks Standings">
-<meta property="og:description" content="Weekly league standings at Water Works Park, every season since 2012.">
-<meta property="og:image" content="https://www.waterworksdg.com/next/assets/img/og-card.jpg">
-<link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,400;0,700;0,900;1,400&amp;family=Oswald:wght@500&amp;display=swap">
-<link rel="stylesheet" href="assets/site.css?v=5">
-<script>try{var t=localStorage.getItem('ww-theme');if(t)document.documentElement.setAttribute('data-theme',t);if(localStorage.getItem('ww-sidebar')==='collapsed')document.documentElement.classList.add('is-collapsed')}catch(e){}</script>
+<!-- Old address kept so existing links and bookmarks still work. It forwards to the new page. -->
+<link rel="canonical" href="https://www.waterworksdg.com/leaderboard.html">
+<meta http-equiv="refresh" content="0; url=../leaderboard.html">
+<script>location.replace('../leaderboard.html' + location.search + location.hash);</script>
+<style>body{background:#0a110e;color:#f3f7ef;font:16px/1.5 system-ui,sans-serif;padding:40px 20px;text-align:center}a{color:#ebbd6a}</style>
 </head>
-<body data-page="leaderboard">
-<div class="main" id="main">
-<main class="page" data-standings>
-
-  <div class="standings-head">
-    <div>
-      <span class="eyebrow">Standings</span>
-      <h1><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#trophy"/></svg><span data-title>Season</span></h1>
-      <p data-meta>Loading…</p>
-    </div>
-    <a class="btn btn-sm hide-mobile" href="#all-seasons"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#history"/></svg>All seasons</a>
-  </div>
-
-  <nav class="season-picker" aria-label="Choose a season">
-    <button type="button" class="icon-btn" data-prev aria-label="Older season"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-left"/></svg></button>
-    <div class="season-strip" role="tablist" aria-label="Seasons" data-strip></div>
-    <button type="button" class="icon-btn" data-next aria-label="Newer season"><svg class="icon" aria-hidden="true"><use href="assets/icons.svg#chevron-right"/></svg></button>
-  </nav>
-
-  <div class="stat-row" data-stats></div>
-
-  <div class="notice" data-missing hidden>
-    Standings for this season haven’t been imported yet. The weekly results are below; the player table will appear here once the season’s master sheet is added.
-  </div>
-
-  <section data-board-wrap aria-label="Player standings">
-    <div class="controls">
-      <label class="search">
-        <svg class="icon" aria-hidden="true"><use href="assets/icons.svg#search"/></svg>
-        <span class="sr-only">Find a player</span>
-        <input type="search" placeholder="Find a player" autocomplete="off" data-search>
-      </label>
-      <div class="segmented" role="group" aria-label="Sort players by" data-sort>
-        <button type="button" data-key="ranking" aria-pressed="true">Ranking</button>
-        <button type="button" data-key="average" aria-pressed="false">Average</button>
-        <button type="button" data-key="best" aria-pressed="false">Best</button>
-        <button type="button" data-key="weeks" aria-pressed="false">Weeks</button>
-        <button type="button" data-key="name" aria-pressed="false">A–Z</button>
-      </div>
-      <label class="toggle"><input type="checkbox" data-qualified> Qualified only</label>
-    </div>
-    <p class="results-note" data-results-note aria-live="polite"></p>
-    <div class="board">
-      <div class="board-head" aria-hidden="true">
-        <span style="text-align:center">#</span><span>Player</span><span class="r">Weeks</span><span class="r">Avg</span><span class="r">Best</span><span class="r">Form</span><span></span>
-      </div>
-      <ul class="board-list" data-board><li class="empty">Loading standings…</li></ul>
-    </div>
-  </section>
-
-  <section class="card attendance" data-attendance hidden aria-labelledby="turnout-title" style="margin-top: 40px">
-    <div class="card-title"><h2 id="turnout-title">Turnout</h2></div>
-    <div class="attendance-bars" data-bars></div>
-    <div class="attendance-axis" data-axis></div>
-  </section>
-
-  <div class="section-head"><div><h2>Weekly results</h2><p>Each round’s full results on UDisc or the original scoresheet.</p></div></div>
-  <div class="week-links" data-weeks></div>
-  <p class="source-note" data-source></p>
-
-  <div class="section-head" id="all-seasons"><div><h2>All seasons</h2><p>Lowest average among players who made ⅔ of the weeks.</p></div></div>
-  <div class="season-tiles" data-tiles></div>
-
-  <footer class="site-foot">
-    <span>WaterWorks Disc Golf · Kansas City Disc Golf</span>
-    <a href="index.html">Home</a>
-    <a href="play.html">How to play</a>
-    <a href="https://www.facebook.com/WaterWorksLeague/" target="_blank" rel="noopener">Facebook</a>
-  </footer>
-</main>
-</div>
-<noscript><p style="padding:16px">Standings need JavaScript.</p></noscript>
-<script src="assets/site.js?v=2" defer></script>
-<script src="assets/standings.js?v=1" defer></script>
+<body>
+<p>This page has moved: <a href="../leaderboard.html">Standings</a>.</p>
 </body>
 </html>
