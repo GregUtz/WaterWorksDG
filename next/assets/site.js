@@ -97,7 +97,7 @@
     sidebar.innerHTML = '' +
       '<div class="sidebar-scroll">' +
         '<a class="brand" href="' + assetBase + 'index.html"><svg class="brand-mark" viewBox="0 0 143.47 125.88" aria-hidden="true"><use href="' + assetBase + 'assets/icons.svg#mark"/></svg>' +
-          '<span class="brand-text"><span class="brand-name">WaterWorks</span><span class="brand-sub">Disc Golf · Kansas City</span></span></a>' +
+          '<span class="brand-text"><span class="brand-name">WaterWorks Disc Golf</span><span class="brand-sub">Thursday league · Kansas City</span></span></a>' +
         '<a class="side-status" data-status href="' + assetBase + 'leaderboard.html"><strong>Thursday nights</strong><span>April through September</span></a>' +
         '<nav class="side-nav" aria-label="Main">' +
           '<a class="side-link" href="' + assetBase + 'index.html"' + cur('home') + '>' + icon('home') + '<span>Home</span></a>' +
@@ -126,7 +126,7 @@
     topbar.className = 'topbar';
     topbar.innerHTML = '' +
       '<a class="brand" href="' + assetBase + 'index.html"><svg class="brand-mark" viewBox="0 0 143.47 125.88" aria-hidden="true"><use href="' + assetBase + 'assets/icons.svg#mark"/></svg>' +
-      '<span class="brand-text"><span class="brand-name">WaterWorks</span><span class="brand-sub">Disc Golf</span></span></a>' +
+      '<span class="brand-text"><span class="brand-name">WaterWorks Disc Golf</span></span></a>' +
       '<button type="button" class="btn btn-accent btn-sm" data-pay>' + icon('wallet') + 'Pay</button>';
 
     var tabbar = document.createElement('nav');
