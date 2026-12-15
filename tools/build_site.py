@@ -41,18 +41,18 @@ BASE_URL = "https://www.waterworksdg.com/"
 SOURCES = {
     2012: {"sheet_id": "1bb8k-nQALcBiNPAe6uYCYCt16BquahrryPLvKM88dX0"},
     2013: {"sheet_id": "1_Qqn9IkyqjF8FLIe-mUWp3LKRnWtHr2xfA5elEMqvgM"},
-    2014: {"from_archive": True},
-    2015: {"from_archive": True},
-    2016: {"from_archive": True},
-    2017: {"from_archive": True},
-    2018: {"from_archive": True},
-    2019: {"from_archive": True},
+    2014: {"sheet_id": "1SdinyHKxuT8dadKHzpNEATQWHcaqI11YOCP1vMj9nP8"},
+    2015: {"sheet_id": "1RP_0xCcU2H7gFHz0EWau8bQ-b_Gi2dS5T7omShRw_Jc"},
+    2016: {"sheet_id": "1e9lUAq2CBDFML91AzSRCW0HxZTlMlAZkgH7dUqMQ0ZA"},
+    2017: {"sheet_id": "1QnExDr1Y3rAJPT6Vgx_ZGnMsH5fNtY_VBwf6RVXmXN0"},
+    2018: {"sheet_id": "1xOYRo8RKgv9Igokdt3GWcJ7qoYgFj8tglXkXJU99Hfs"},
+    2019: {"sheet_id": "1yupmFHI63d4n2zK98RHs5zRgy8Y5JVkhgYBWWl1u8hY"},
     2020: {"xlsx": r"C:\waterworks\udisc-weekly-downloads\2020\WaterWorks 2020 Master.xlsx"},
     2021: {"xlsx": r"C:\waterworks\udisc-weekly-downloads\2021\WaterWorks 2021 Master.xlsx"},
     2022: {"xlsx": r"C:\waterworks\udisc-weekly-downloads\2022\WaterWorks 2022 Master.xlsx"},
     2023: {},  # master sheet is a raw UDisc export, not the standings layout
     2024: {},  # no master sheet found yet
-    2025: {"from_archive": True},
+    2025: {"sheet_id": "1fJPhA0tAvBtXfdnVsdXwPGkl3ap4Kevt75HfHnTzh9s"},
     2026: {"sheet_id": "1oCMTdCbgs93lBp6-4-KCucyrlVXxTCQIg5Da-u1cg9s", "tab": "WW2026"},
 }
 
@@ -169,42 +169,22 @@ def read_xlsx(path):
     return rows
 
 
-def archive_links():
-    """Weekly result links already collected for the old season pages."""
-    links = {}
-    archive = (ROOT / "scripts" / "archive-data.js").read_text(encoding="utf-8")
-    for year, body in re.findall(r'"(\d{4})":\s*\{(.*?)\n\t\t\}', archive, re.S):
-        master = re.search(r'"masterUrl":\s*"([^"]*)"', body)
-        folder = re.search(r'"folderUrl":\s*"([^"]*)"', body)
-        links[int(year)] = {
-            "master": master.group(1) if master else "",
-            "folder": folder.group(1) if folder else "",
-            "weeks": {d: u for d, u in re.findall(r'"date":\s*"([^"]+)",\s*"url":\s*"([^"]+)"', body)},
-        }
-    current = (ROOT / "scripts" / "leaderboard-2026.js").read_text(encoding="utf-8")
-    weeks = {iso_date(d): u for d, u in re.findall(r"'(\d+/\d+/\d{4})':\s*'([^']+)'", current)}
-    links.setdefault(2026, {"master": "", "weeks": {}})["weeks"].update(weeks)
-    return links
-
-
 def load_posts():
     return json.loads((SITE / "data" / "posts.json").read_text(encoding="utf-8"))["posts"]
 
 
 # ---------------------------------------------------------------- seasons
 
-def build_season(year, links, posts):
+def build_season(year, posts):
     source = SOURCES.get(year, {})
     path = SEASON_DIR / f"{year}.json"
+    # The season's saved file keeps its links (master sheet, results folder,
+    # each week's results page), so a rebuild only refreshes the scores.
     existing = json.loads(path.read_text(encoding="utf-8")) if path.exists() else {}
-    year_links = links.get(year, {"master": "", "weeks": {}})
-    master_url = year_links["master"]
+    master_url = existing.get("masterUrl", "")
 
     dates, players, origin = existing.get("dates", []), existing.get("players", []), existing.get("source", "")
     sheet_id = source.get("sheet_id")
-    if source.get("from_archive"):
-        match = re.search(r"/d/([^/]+)", master_url)
-        sheet_id = match.group(1) if match else None
     if sheet_id:
         dates, players = standings_from_rows(fetch_sheet(sheet_id, source.get("tab")))
         origin = "Google Sheets master"
@@ -216,7 +196,7 @@ def build_season(year, links, posts):
         else:
             print(f"  {year}: {source['xlsx']} not found, keeping existing standings")
 
-    week_links = dict(year_links["weeks"])
+    week_links = {w["date"]: w["url"] for w in existing.get("weeks", []) if w.get("url")}
     for post in posts:
         if post["date"].startswith(str(year)) and post.get("link"):
             week_links[post["date"]] = post["link"]
@@ -227,7 +207,7 @@ def build_season(year, links, posts):
         "era": "udisc" if year >= UDISC_ERA_START else "scorecards",
         "source": origin,
         "masterUrl": master_url,
-        "folderUrl": year_links.get("folder") or existing.get("folderUrl", ""),
+        "folderUrl": existing.get("folderUrl", ""),
         "builtAt": date.today().isoformat(),
         "dates": dates,
         "players": sorted(players, key=lambda p: p["name"].lower()),
@@ -357,9 +337,8 @@ def main():
     years = sorted(SOURCES) if args.all_seasons else args.season
     if years:
         print("Seasons:")
-        links = archive_links()
         for year in years:
-            build_season(year, links, posts)
+            build_season(year, posts)
     write_index()
     write_feed(posts)
     write_share_pages(posts)
