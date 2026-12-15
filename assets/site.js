@@ -171,6 +171,9 @@
   function setupTheme() {
     function paint() {
       var light = root.getAttribute('data-theme') === 'light';
+      // Match the phone's browser bar to the menu color.
+      var bar = document.querySelector('meta[name="theme-color"]');
+      if (bar) { bar.setAttribute('content', light ? '#f3f5ee' : '#0a110e'); }
       Array.prototype.forEach.call(document.querySelectorAll('[data-theme-toggle]'), function (btn) {
         btn.innerHTML = icon(light ? 'moon' : 'sun');
         btn.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
